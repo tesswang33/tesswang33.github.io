@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wang Disi — Artist</title>
+<style>
+:root{--bg:#f8f8f5;--ink:#252522;--muted:#777770;--line:#deded8;--pad:clamp(18px,3.1vw,48px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:12px Arial,Helvetica,sans-serif;letter-spacing:.025em}a{color:inherit;text-decoration:none}a:hover{opacity:.55}
+header{position:fixed;z-index:5;top:0;width:100%;height:78px;padding:0 var(--pad);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:rgba(248,248,245,.94);backdrop-filter:blur(12px)}
+.brand,nav a,.right{font-size:11px;letter-spacing:.075em;text-transform:uppercase}.brand{font-weight:bold}nav{display:flex;gap:18px;align-items:center}nav small{display:block;text-align:center;color:var(--muted);font-size:10px;margin-top:4px}.right{justify-self:end}main{padding-top:78px}
+.hero{min-height:calc(100vh - 78px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:38px 20px 28px}
+.art{width:min(33vw,470px);min-width:260px;max-height:62vh;aspect-ratio:3/4;position:relative;overflow:hidden;background:#e7e3dc}
+.art img{width:100%;height:100%;object-fit:contain;display:block}.placeholder{position:absolute;inset:0;background:radial-gradient(ellipse at 68% 23%,#8bbebb 0 11%,transparent 12%),radial-gradient(ellipse at 35% 38%,#e17068 0 16%,transparent 17%),radial-gradient(ellipse at 63% 56%,#f29f9f 0 19%,transparent 20%),radial-gradient(ellipse at 28% 72%,#f6ded3 0 20%,transparent 21%),linear-gradient(145deg,#d6a09a 0 28%,#f2e9df 29% 47%,#17423d 48% 70%,#b8c4bd 71%);filter:saturate(.75)}
+.placeholder:after{content:"YOUR ARTWORK";position:absolute;inset:0;display:grid;place-items:center;color:#ffffffc9;font-size:10px;letter-spacing:.18em;text-shadow:0 1px 8px #555}
+.caption{margin-top:clamp(40px,7vh,76px);display:flex;gap:38px;text-transform:uppercase;font-size:10px;letter-spacing:.08em}.caption span:last-child{color:var(--muted)}
+.links{margin-top:15px;color:var(--muted)}button{border:0;background:none;padding:0;color:var(--ink);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.links span{padding:0 7px;color:#aaa}
+.statement{display:none;width:min(540px,88vw);margin:22px auto 0;text-align:center;line-height:1.9;color:#62625d}.statement.show{display:block}
+section.content{padding:120px var(--pad) 100px;scroll-margin-top:78px}.label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:38px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10vw;max-width:1000px;margin:auto}.grid h2{font-size:clamp(25px,4vw,48px);font-weight:400;line-height:1.15;letter-spacing:-.04em;margin:0}.copy{font-size:13px;line-height:1.9;max-width:440px;color:#5d5d57}.copy p{margin:0 0 18px}
+.projects{padding-top:80px!important}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.thumb{aspect-ratio:4/5;position:relative;overflow:hidden;background:#e7e3dc}.cards a:nth-child(2) .placeholder{filter:hue-rotate(42deg) saturate(.65)}.cards a:nth-child(3) .placeholder{filter:hue-rotate(175deg) saturate(.55)}
+.meta{display:flex;justify-content:space-between;margin-top:12px;text-transform:uppercase;font-size:10px;letter-spacing:.07em}.meta span:last-child{color:var(--muted)}
+.cv{max-width:700px;margin:auto}.row{display:grid;grid-template-columns:100px 1fr;gap:30px;padding:15px 0;border-top:1px solid var(--line);line-height:1.7}.row:last-child{border-bottom:1px solid var(--line)}.year{color:var(--muted)}
+.contact{min-height:50vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.contact h2{font-size:clamp(28px,5vw,58px);font-weight:400;letter-spacing:-.04em;margin:0 0 25px}.contact p{line-height:1.8;color:var(--muted)}
+footer{padding:24px var(--pad);display:flex;justify-content:space-between;color:var(--muted);font-size:10px;border-top:1px solid var(--line)}
+@media(max-width:700px){header{height:70px;grid-template-columns:1fr auto}nav{gap:11px}nav a{font-size:9px}nav small,.right{display:none}main{padding-top:70px}.hero{min-height:calc(100svh - 70px)}.art{width:min(70vw,390px);min-width:0;max-height:54vh}.caption{gap:20px;margin-top:44px}section.content{padding:85px var(--pad)}.grid{grid-template-columns:1fr;gap:30px}.cards{grid-template-columns:1fr 1fr;gap:18px}.row{grid-template-columns:65px 1fr;gap:15px}}
+</style></head>
+<body>
+<header><a class="brand" href="#home">WANG DISI</a><nav><div><a href="#home">Index</a><small>Instagram&nbsp;&nbsp; Email</small></div><a href="#about">About</a><a href="#statement">Statement</a><a href="#cv">CV</a></nav><a class="right" href="#projects">Projects</a></header>
+<main>
+<section class="hero" id="home"><div class="art"><div class="placeholder"></div></div><div class="caption"><strong>Inner Symphony</strong><span>2023—26</span></div><div class="links"><button id="images">Images</button><span>/</span><button id="text">Text</button></div><div class="statement" id="heroText">A body of work exploring perception, memory and the subtle movements of inner experience through water-based materials.</div></section>
+<section class="content" id="about"><div class="label">About the artist</div><div class="grid"><h2>Painting as<br>meditation in motion.</h2><div class="copy"><p>Wang Disi (b. 1998) is an independent visual artist based in Chengdu, China. She graduated from Musashino Art University, Japan, with a major in oil painting.</p><p>Working primarily with water-based materials, watercolor and abstraction, her practice explores perception, the subconscious and the relationship between nature and consciousness.</p><p>Through flowing structures and layered colours, painting becomes a space for inward exploration — a place where memory, bodily sensation and the unknown can quietly meet.</p></div></div></section>
+<section class="content" id="statement"><div class="label">Artist statement</div><div class="grid"><h2>An inward<br>landscape.</h2><div class="copy"><p>I approach painting as a form of meditation: a process of listening to what emerges before it becomes language or image.</p><p>Water is both material and method. It carries, disperses and transforms pigment, allowing forms to appear through a balance of intention and surrender. In this process, the body becomes a vessel for feeling, and the painting a field in which inner and outer worlds begin to dissolve into one another.</p><p>Rather than representing an external reality, my work follows the movement of consciousness — its fragments, echoes and quiet transformations.</p></div></div></section>
+<section class="content projects" id="projects"><div class="label">Selected projects</div><div class="cards">
+<a href="#contact"><div class="thumb"><div class="placeholder"></div></div><div class="meta"><span>Inner Symphony</span><span>2023—26</span></div></a>
+<a href="#contact"><div class="thumb"><div class="placeholder"></div></div><div class="meta"><span>Oracle</span><span>2025—26</span></div></a>
+<a href="#contact"><div class="thumb"><div class="placeholder"></div></div><div class="meta"><span>Colour Studies</span><span>2024—26</span></div></a></div></section>
+<section class="content" id="cv"><div class="label">Curriculum vitae</div><div class="cv">
+<div class="row"><div class="year">Education</div><div>Musashino Art University, Japan<br>MA / Painting</div></div>
+<div class="row"><div class="year">2026</div><div>Group Exhibition, Tsukiga Gallery, Tokyo, Japan</div></div>
+<div class="row"><div class="year">2026</div><div>Emotion Secret Realm, Zhenghao Art Museum, Shanghai, China</div></div>
+<div class="row"><div class="year">2026</div><div>The Plant-Like Temporality of Time, Shangzun Gallery, 798 Art District, Beijing, China</div></div>
+<div class="row"><div class="year">2023</div><div>Five Japanese Art Universities Joint Exhibition, Tokyo Metropolitan Art Museum, Tokyo, Japan</div></div></div></section>
+<section class="content contact" id="contact"><div class="label">Contact</div><h2>Get in touch.</h2><p>For exhibition, collaboration and residency enquiries.<br><a href="mailto:your.email@example.com">your.email@example.com</a><br>Instagram: <a href="#">@yourinstagram</a></p></section>
+</main><footer><span>© WANG DISI</span><span>Chengdu · China</span></footer>
+<script>const t=document.getElementById('heroText');document.getElementById('images').onclick=()=>t.classList.remove('show');document.getElementById('text').onclick=()=>t.classList.toggle('show');</script>
+</body></html>
