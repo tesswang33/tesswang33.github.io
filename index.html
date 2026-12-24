@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>王迪斯 Tess Wang — Selected Works 2025–2026</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #96BDD7;
+      --muted: #B4D0E1;
+      --line: #E7E9F5;
+      --type: Palatino, "Palatino Linotype", "Book Antiqua", "华文宋体", STSong, "Songti SC", SimSun, "Noto Serif CJK SC", serif;
+      --mono: var(--type);
+      --sans: var(--type);
+      --cjk: "华文宋体", "STSong", "Songti SC", "SimSun", serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--mono), var(--cjk);
+      font-size: 11px;
+      line-height: 1.5;
+      letter-spacing: 0.025em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:hover, button:hover { opacity: 0.5; }
+
+    button {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      cursor: pointer;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 22px 28px 26px;
+    }
+
+    header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      text-transform: none;
+      gap: 16px;
+    }
+
+    .nav-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links {
+      font-family: var(--type);
+      font-size: 13px;
+      font-weight: 400;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-sub {
+      display: flex;
+      gap: 12px;
+      text-transform: none;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .is-active {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 0 28px;
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .artwork-frame {
+      width: min(100%, 560px);
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .artwork-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .caption {
+      width: min(100%, 560px);
+      margin-top: 22px;
+      text-align: center;
+      text-transform: none;
+    }
+
+    .caption-meta {
+      font-family: var(--type);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .work-title { font-size: 15px; line-height: 1.55; }
+    .work-medium { font-size: 12px; line-height: 1.65; }
+
+    .work-detail {
+      margin: 20px auto 0;
+      max-width: 520px;
+      text-transform: none;
+      font-family: var(--sans);
+      font-size: 12px;
+      line-height: 1.75;
+      color: var(--fg);
+      letter-spacing: 0.02em;
+    }
+    .series-name { font-size: 12.5px; margin-bottom: 8px; }
+    .work-detail p { margin: 6px 0 0; }
+
+    .panel {
+      width: 100%;
+      max-width: 680px;
+      text-transform: none;
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.9;
+      letter-spacing: 0.02em;
+    }
+
+    .panel h2 {
+      font-family: var(--mono), var(--cjk);
+      font-size: 11px;
+      text-transform: none;
+      letter-spacing: 0.025em;
+      margin: 0 0 14px;
+      font-weight: 400;
+    }
+
+    .panel h3 {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: none;
+      letter-spacing: 0.025em;
+      color: var(--muted);
+      margin: 26px 0 10px;
+      font-weight: 400;
+    }
+
+    .bilingual-block { margin-bottom: 24px; }
+    .en { color: var(--fg); font-size: 12.5px; margin-top: 8px; }
+
+    .index-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .index-list li {
+      display: grid;
+      grid-template-columns: 1.6fr 0.9fr auto;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      align-items: baseline;
+      font-size: 12px;
+    }
+
+    .index-list li:hover { color: var(--muted); }
+    .index-dim { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+
+    .cv-row {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 14px;
+      padding: 5px 0;
+      font-size: 12.5px;
+    }
+    .cv-year { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 10px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 720px) {
+      header { justify-content: center; }
+      .nav-center { margin-top: 0; }
+      .index-list li { grid-template-columns: 1fr auto; }
+      .index-hide-mobile { display: none; }
+    }
+    .cursor-glow {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle,
+        rgba(150, 189, 215, 0.34) 0%,
+        rgba(150, 189, 215, 0.23) 22%,
+        rgba(150, 189, 215, 0.12) 46%,
+        rgba(150, 189, 215, 0.04) 64%,
+        rgba(150, 189, 215, 0) 75%);
+      filter: blur(8px);
+      transition: opacity 180ms ease;
+      mix-blend-mode: multiply;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .cursor-glow { display: none; }
+    }
+    /* Shared typography for every view and interactive label. */
+    html, body, button, a, .caption, .panel, .work-detail, .index-list, .cv-row, footer { font-family: var(--type); }
+    .panel h2, .panel h3, .work-detail strong { font-weight: 400; }
+  </style>
+</head>
+<body>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  <div class="page">
+    <header>
+      <nav class="nav-center" aria-label="Primary">
+        <div class="nav-links">
+          <button data-view="index">Index</button>
+          <button data-view="about">About</button>
+          <button data-view="statement">Statement</button>
+          <button data-view="cv">CV</button>
+          <button data-view="contact">Contact</button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="app"></main>
+
+    <footer>
+      <span id="footer-right"></span>
+    </footer>
+  </div>
+
+  <script>
+    const SERIES_INFO = {
+      inner: {
+        zh: "「内在的交响」系列",
+        en: "Inner Symphony Series",
+        descZh: "此系列关注内在经验的流动，将情绪、记忆与潜意识中的碎片转化为抽象的视觉语言。通过水性材料的流动性与偶然性，尝试捕捉意识与身体感知之间的微妙变化，使不可见的心理状态在色彩与形态中逐渐显现。",
+        descEn: "This series explores the intricate relationship between emotion, memory, and subconscious experience. Through the movement and unpredictability of water-based materials, I translate intangible inner states into abstract visual forms."
+      },
+      oracle: {
+        zh: "「神谕」系列",
+        en: "Oracle Series",
+        descZh: "此系列延续对潜意识与不可见经验的探索，将个人感知扩展至自然与宇宙的尺度。作品通过象征性的形态、漂浮的结构与层叠的色彩，探索个体经验与更广阔生命意识之间的联系。",
+        descEn: "This series continues my exploration of the subconscious and invisible experiences, extending personal perception toward the scale of nature and the cosmos."
+      }
+    };
+
+    const WORKS = [
+      { series: "inner", titleZh: "回归源头之旅（蓝色梦乡）", titleEn: "The Journey to the Source (Blue Reverie)", size: "50 × 60 cm", mediumZh: "水性颜料、棉布", mediumEn: "Water-based pigments on cotton cloth", year: "2026", image: "./assets/blue-reverie.jpeg" },
+      { series: "inner", titleZh: "水之摇篮曲", titleEn: "Aqua Lullaby", size: "50 × 60 cm", mediumZh: "水性颜料、棉布", mediumEn: "Water-based pigments on cotton cloth", year: "2026", image: "./assets/aqua-lullaby.jpeg" },
+      { series: "inner", titleZh: "内在的交响", titleEn: "Inner Symphony", size: "20 × 20 cm", mediumZh: "水性颜料、棉布", mediumEn: "Water-based pigments on cotton cloth", year: "2026", image: "./assets/inner-symphony.jpeg" },
+      { series: "inner", titleZh: "内在花园", titleEn: "Inner Garden", size: "50 × 60 cm", mediumZh: "水性颜料、棉布", mediumEn: "Water-based pigments on cotton cloth", year: "2026", image: "./assets/inner-garden.jpeg" },
+      { series: "inner", titleZh: "内在花园2", titleEn: "Inner Garden2", size: "80 × 100 cm", mediumZh: "水性颜料、棉布", mediumEn: "Water-based pigments on cotton cloth", year: "2026", image: "./assets/inner-garden2.jpeg" },
+      { series: "inner", titleZh: "害羞", titleEn: "Touch-me-not", size: "30 × 30 cm", mediumZh: "水性颜料、棉布", mediumEn: "Water-based pigments on cotton cloth", year: "2025", image: "./assets/touch-me-not.jpeg" },
+      { series: "inner", titleZh: "感官 下坠", titleEn: "Sensory Freefall", size: "20 × 20 cm", mediumZh: "水性颜料、棉布", mediumEn: "Water-based pigments on cotton cloth", year: "2026", image: "./assets/sensory-freefall.jpeg" },
+      { series: "inner", titleZh: "感官 漂流", titleEn: "Sensory Drift", size: "20 × 20 cm", mediumZh: "水性颜料、棉布", mediumEn: "Water-based pigments on cotton cloth", year: "2026", image: "./assets/sensory-drift.jpeg" },
+      { series: "oracle", titleZh: "神谕 I", titleEn: "Oracle I", size: "120 × 100 cm", mediumZh: "水性颜料、棉布", mediumEn: "Water-based pigments on cotton cloth", year: "2026", image: "./assets/oracle.jpeg" },
+      { series: "oracle", titleZh: "神谕 II", titleEn: "Oracle II", size: "120 × 100 cm", mediumZh: "水性颜料、棉布", mediumEn: "Water-based pigments on cotton cloth", year: "2026", image: "./assets/oracle2.jpeg" },
+      { series: "oracle", titleZh: "神谕 III", titleEn: "Oracle III", size: "120 × 100 cm", mediumZh: "水性颜料、棉布", mediumEn: "Water-based pigments on cotton cloth", year: "2026", image: "./assets/oracle3.jpeg" },
+      { series: "oracle", titleZh: "神谕 IV", titleEn: "Oracle IV", size: "120 × 100 cm", mediumZh: "水性颜料、棉布", mediumEn: "Water-based pigments on cotton cloth", year: "2026", image: "./assets/oracle4.jpeg" },
+      { series: "oracle", titleZh: "神谕 V", titleEn: "Oracle V", size: "120 × 100 cm", mediumZh: "水性颜料、棉布", mediumEn: "Water-based pigments on cotton cloth", year: "2026", image: "./assets/oracle5.jpeg" },
+      { series: "oracle", titleZh: "神谕 VI", titleEn: "Oracle VI", size: "100 × 150 cm", mediumZh: "水性颜料、棉布", mediumEn: "Water-based pigments on cotton cloth", year: "2026", image: "./assets/oracle6.jpeg" }
+    ];
+
+    let state = { view: "works", index: 0 };
+    const app = document.getElementById("app");
+    const footerRight = document.getElementById("footer-right");
+
+    function updateNav() {
+      document.querySelectorAll("header [data-view]").forEach((el) => {
+        el.classList.toggle("is-active", el.dataset.view === state.view);
+      });
+    }
+
+    function renderWorks() {
+      const w = WORKS[state.index];
+      const s = SERIES_INFO[w.series];
+      footerRight.textContent = `${state.index + 1} / ${WORKS.length}  ·  Click artwork or press ← →`;
+
+      app.innerHTML = `
+        <section class="stage">
+          <div class="artwork-frame" id="next-work" title="Click for next work">
+            <img src="${w.image}" alt="${w.titleZh ? w.titleZh + " / " : ""}${w.titleEn}" decoding="async" />
+          </div>
+          <div class="caption">
+            <div class="caption-meta">
+              <div class="work-title">${w.titleZh} / ${w.titleEn}</div>
+              <div class="work-medium">${w.size} · ${w.mediumZh} / ${w.mediumEn} · ${w.year}</div>
+            </div>
+            <div class="work-detail">
+              <div class="series-name">${s.zh} · ${s.en}</div>
+              <p lang="zh-CN">${s.descZh}</p>
+              <p lang="en">${s.descEn}</p>
+            </div>
+          </div>
+        </section>
+      `;
+
+      document.getElementById("next-work").onclick = () => {
+        state.index = (state.index + 1) % WORKS.length;
+        render();
+      };
+    }
+
+    function renderIndex() {
+      footerRight.textContent = `${WORKS.length} Works`;
+      const renderGroup = (key) => {
+        const s = SERIES_INFO[key];
+        const items = WORKS.map((w, i) => ({ w, i })).filter(({ w }) => w.series === key);
+        return `
+          <h3>${s.zh} / ${s.en}</h3>
+          <ul class="index-list">
+            ${items.map(({ w, i }) => `
+              <li data-i="${i}">
+                <span>${w.titleZh} <span style="color:var(--muted);">${w.titleZh ? "/ " : ""}${w.titleEn}</span></span>
+                <span class="index-dim index-hide-mobile">${w.size}</span>
+                <span class="index-dim">${w.year}</span>
+              </li>
+            `).join("")}
+          </ul>
+        `;
+      };
+
+      app.innerHTML = `<section class="panel"><h2>Index</h2>${renderGroup("inner")}${renderGroup("oracle")}</section>`;
+      app.querySelectorAll("li[data-i]").forEach((li) => {
+        li.onclick = () => {
+          state.index = Number(li.dataset.i);
+          state.view = "works";
+          render();
+        };
+      });
+    }
+
+    function renderAbout() {
+      footerRight.textContent = "About";
+      app.innerHTML = `
+        <section class="panel">
+          <h2>About</h2>
+          <div class="bilingual-block">
+            <p>王迪斯，独立艺术家。硕士毕业于日本武藏野美术大学油画专业，现生活工作于四川成都。创作以水性材料绘画为核心媒介，关注潜意识、内在体验主题，将不可见的内在感知转译为具有冥想性的视觉场域。</p>
+            <p class="en">Tess Wang received her Master's degree in Oil Painting from Musashino Art University, Japan, and currently lives and works in Chengdu, Sichuan. Her practice centers on water-based painting as the core medium, exploring themes of memory, the subconscious, and spiritual experience. She seeks to translate invisible inner perceptions into meditative visual fields for dialogue with the subconscious.</p>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderStatement() {
+      footerRight.textContent = "Artist Statement";
+      app.innerHTML = `
+        <section class="panel">
+          <h2>Artist Statement · 创作理念</h2>
+          <div class="bilingual-block">
+            <p>我使用水作为创作的核心媒介，将自身作为感受容器，将内在经验转化为具有冥想性的视觉场域。对我而言，绘画并非对外部现实的再现，而是持续向内探索的过程。</p>
+            <p>我的作品常以流动的结构与层叠的色彩构建一种开放的心理空间，色彩通过水的媒介自身流动、渗透、消融彼此的边界，仿佛某个微观宇宙在我眼前缓慢生成。在感知与观看的当下，时间的边界、作品与观者的边界、以及个体意识与更广阔生命意识的边界，在此逐渐消融。</p>
+          </div>
+          <div class="bilingual-block en">
+            <p>I engage water as my primary medium, treating myself as a receptive vessel to translate inner experience into meditative visual fields. To me, painting is not a representation of external reality, but a continuous journey inward.</p>
+            <p>My work constructs an open psychological space through fluid structures and layered colors. Carried by water, the pigments flow, permeate, and dissolve into one another, as if a quiet microcosm is slowly taking form in front of me. In the present moment of perception and contemplation, boundaries gradually dissolve — the boundary of time, the boundary between the painting and the viewer, and the boundary between individual consciousness and the broader continuum of life.</p>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderCV() {
+      footerRight.textContent = "CV";
+      app.innerHTML = `
+        <section class="panel">
+          <h2>Curriculum Vitae · 履历</h2>
+
+          <h3>教育背景 / Education</h3>
+          <div class="cv-row"><span class="cv-year">2021–2023</span><span>日本武藏野美术大学 油画专业 硕士 · M.F.A. in Oil Painting, Musashino Art University, Tokyo, Japan</span></div>
+          <div class="cv-row"><span class="cv-year">2019</span><span>四川师范大学美术学院 油画 本科 · B.A. in Fine Arts, Sichuan Normal University, Chengdu, China</span></div>
+
+          <h3>展览与履历 / Selected Exhibitions & Features</h3>
+          <div class="cv-row"><span class="cv-year">2026</span><span>北京798艺术区尚尊画廊《时间的植物性》群展 · "Time is a Plant", Shangzun Gallery, 798 Art Zone, Beijing</span></div>
+          <div class="cv-row"><span class="cv-year">2026</span><span>上海正好美术馆《情绪秘境》群展 · "The Hidden Realm of Emotions", Shanghai Right Art Museum</span></div>
+          <div class="cv-row"><span class="cv-year">2026</span><span>展出作品收录于 Tokyo Art Beat 网站 · Featured on Tokyo Art Beat Website</span></div>
+          <div class="cv-row"><span class="cv-year">2026</span><span>日本东京月画廊群星展 · MiniArt, GrandStar Group Exhibition, Moon Gallery, Tokyo, Japan</span></div>
+          <div class="cv-row"><span class="cv-year">2023</span><span>日本东京都美术馆五美大联合展 · Five-University Joint Exhibition, Tokyo Metropolitan Art Museum, Tokyo</span></div>
+
+          <h3>驻地项目 / Residencies</h3>
+          <div class="cv-row"><span class="cv-year">2027</span><span>Arteles Creative Center, Finland — Silence Awareness Existence (Upcoming)</span></div>
+        </section>
+      `;
+    }
+
+
+    function renderContact() {
+      footerRight.textContent = "Contact";
+      app.innerHTML = `
+        <section class="panel">
+          <h2>Contact</h2>
+          <div class="cv-row"><span class="cv-year">Email</span><span><a href="mailto:dswang937@gmail.com">dswang937@gmail.com</a></span></div>
+          <div class="cv-row"><span class="cv-year">Red</span><span><a href="https://www.xiaohongshu.com/user/profile/5a65810b11be10457e5448e3" target="_blank" rel="noopener noreferrer">蓝色梦乡</a></span></div>
+        </section>
+      `;
+    }
+
+    function render() {
+      updateNav();
+      if (state.view === "works") return renderWorks();
+      if (state.view === "index") return renderIndex();
+      if (state.view === "about") return renderAbout();
+      if (state.view === "statement") return renderStatement();
+      if (state.view === "cv") return renderCV();
+      if (state.view === "contact") return renderContact();
+    }
+
+    document.querySelectorAll("header [data-view]").forEach((el) => {
+      el.onclick = () => {
+        state.view = el.dataset.view;
+        render();
+      };
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (state.view !== "works") return;
+      if (e.key === "ArrowRight") { state.index = (state.index + 1) % WORKS.length; render(); }
+      if (e.key === "ArrowLeft") { state.index = (state.index - 1 + WORKS.length) % WORKS.length; render(); }
+    });
+
+    const cursorGlow = document.getElementById("cursor-glow");
+    let glowFrame = null;
+    let glowX = 0;
+    let glowY = 0;
+
+    window.addEventListener("pointermove", (event) => {
+      if (!cursorGlow || event.pointerType === "touch") return;
+      glowX = event.clientX;
+      glowY = event.clientY;
+      if (glowFrame) return;
+      glowFrame = requestAnimationFrame(() => {
+        cursorGlow.style.left = `${glowX}px`;
+        cursorGlow.style.top = `${glowY}px`;
+        cursorGlow.style.opacity = "1";
+        glowFrame = null;
+      });
+    });
+
+    document.addEventListener("pointerleave", () => {
+      if (cursorGlow) cursorGlow.style.opacity = "0";
+    });
+
+    render();
+  </script>
+</body>
+</html>
